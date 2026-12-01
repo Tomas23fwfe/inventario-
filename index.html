@@ -12,13 +12,15 @@ html,body{margin:0;background:var(--bg);color:var(--tx);font-family:-apple-syste
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--nv);z-index:10}
 header{display:flex;justify-content:space-between;align-items:center;background:var(--nv);color:#fff;padding:14px 14px}
 header b{font-size:17px}header small{display:block;opacity:.75;font-size:12px}
-#me{background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:99px;padding:7px 12px;font-size:13px}
+#me{background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:99px;padding:7px 12px;font-size:13px;cursor:pointer}
 main{max-width:660px;margin:0 auto;padding:14px 14px 96px}
 h2{font-size:18px;margin:4px 0 12px;color:var(--ac)}h3{font-size:15px;margin:12px 0 6px;color:var(--ac)}
 .card{background:var(--cd);border:1px solid var(--bd);border-radius:12px;padding:12px;margin-bottom:10px}
 label{display:block;font-size:13px;color:var(--mu);margin:9px 0 4px}
 input,select{width:100%;padding:11px;border:1px solid var(--bd);border-radius:9px;background:var(--bg);color:var(--tx);font-size:16px}
-.btn{display:block;width:100%;margin-top:12px;padding:13px;border:0;border-radius:10px;background:var(--nv);color:#fff;font-size:16px;font-weight:600}
+.chk{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:14px;color:var(--tx);cursor:pointer}
+.chk input{width:auto;margin:0}
+.btn{display:block;width:100%;margin-top:12px;padding:13px;border:0;border-radius:10px;background:var(--nv);color:#fff;font-size:16px;font-weight:600;cursor:pointer}
 :root[data-theme=dark] .btn,:root:not([data-theme=light]) .btn{background:var(--ac);color:var(--bt)}
 @media(prefers-color-scheme:light){:root:not([data-theme=dark]) .btn{background:var(--nv);color:#fff}}
 .btn.sec{background:transparent!important;color:var(--ac)!important;border:1px solid var(--ac)}
@@ -27,15 +29,15 @@ input,select{width:100%;padding:11px;border:1px solid var(--bd);border-radius:9p
 small{display:block;color:var(--mu);font-size:12px;margin-top:2px}
 .bd{display:inline-block;min-width:40px;text-align:center;padding:4px 10px;border-radius:99px;font-weight:700;font-size:14px;color:#fff}
 .bd.ok{background:var(--ok)}.bd.lo{background:var(--lo)}.bd.no{background:var(--no)}
-.x{background:none;border:1px solid var(--bd);color:var(--tx);border-radius:8px;padding:7px 11px;margin:8px 6px 0 0;font-size:13px}
+.x{background:none;border:1px solid var(--bd);color:var(--tx);border-radius:8px;padding:7px 11px;margin:8px 6px 0 0;font-size:13px;cursor:pointer}
 .det{border-top:1px solid var(--bd);margin-top:10px;padding-top:6px;font-size:14px}.det p{margin:4px 0}.det span{display:inline-block;width:42%;color:var(--mu)}
 .sum{display:flex;gap:8px}.sum div{flex:1;background:var(--nv);color:#fff;border-radius:10px;padding:10px;text-align:center;font-size:12px}.sum b{display:block;font-size:20px}
-.seg{display:flex;gap:6px;margin-bottom:10px}.seg button{flex:1;padding:10px;border-radius:9px;border:1px solid var(--ac);background:none;color:var(--ac);font-weight:600}.seg button.on{background:var(--ac);color:var(--bt)}
+.seg{display:flex;gap:6px;margin-bottom:10px}.seg button{flex:1;padding:10px;border-radius:9px;border:1px solid var(--ac);background:none;color:var(--ac);font-weight:600;cursor:pointer}.seg button.on{background:var(--ac);color:var(--bt)}
 .tot{display:flex;justify-content:space-between;font-size:18px;padding:10px 4px}
 .mu{color:var(--mu);font-size:14px}.sc{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:13px}
 th{background:var(--nv);color:#fff;text-align:left;padding:6px}td{padding:6px;border-bottom:1px solid var(--bd)}tr.t td{font-weight:700;border-top:2px solid var(--nv)}
 nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--nv);padding-bottom:env(safe-area-inset-bottom,0px)}
-nav button{flex:1;background:none;border:0;padding:8px 0;font-size:10.5px;color:rgba(255,255,255,.65)}nav button b{display:block;font-size:19px}nav button.on{color:#fff;font-weight:700;box-shadow:inset 0 3px 0 #fff}
+nav button{flex:1;background:none;border:0;padding:8px 0;font-size:10.5px;color:rgba(255,255,255,.65);cursor:pointer}nav button b{display:block;font-size:19px}nav button.on{color:#fff;font-weight:700;box-shadow:inset 0 3px 0 #fff}
 body.gate nav,body.gate #me{display:none}
 #toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:var(--nv);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90%;text-align:center;z-index:20}#toast.on{opacity:1}
 @media print{nav,header,.acts,body::before{display:none!important}}
@@ -61,23 +63,72 @@ fd=t=>{const d=new Date(t);return d.toLocaleDateString("es-CO")+" "+d.toLocaleTi
 let SES=null,started=0,QR="",BK=null,IO=0,SS=null,DB,ME,OWN=0,INIT=0,P=[],M=[],R=[],T=[],TL=0,tab="inv",Q="",sel=null,cart=[],CL="",AN="",EXP="",EDT="",AM="new",pend=0,tm;
 const F=[["name","Nombre del producto"],["ref","Referencia o código"],["cat","Categoría"],["desc","Descripción"],["med","Medidas (alto x ancho x fondo)"],["mat","Material"],["col","Color"],["prov","Proveedor"],["cost","Costo de compra","n"],["price","Precio de venta","n"],["stock","Cantidad que entra","n"],["min","Avisar cuando queden","n"],["loc","Ubicación en bodega"]];
 const IN=()=>!!ME,act=()=>{const e=document.activeElement;return e&&/INPUT|SELECT|TEXTAREA/.test(e.tagName)&&$("#app").contains(e)};
-function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(tm);tm=setTimeout(()=>e.classList.remove("on"),2800)}
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(tm);tm=setTimeout(()=>e.classList.remove("on"),3000)}
 async function W(f){try{await f();return 1}catch(e){toast("No se pudo guardar: "+((e&&e.message)||"error"));return 0}}
 function go(t){tab=t;sel=null;draw()}
 function draw(){if(act()){pend=1;return}pend=0;document.body.classList.toggle("gate",!IN());const a=$("#app");
-if(!DB){a.innerHTML=`<p class="mu">${INIT?"No se pudo conectar. Abre la página con tu cuenta de Claude desde el enlace.":"Conectando…"}</p>`;return}
+if(!DB){a.innerHTML=`<p class="mu">${INIT?"No se pudo conectar. Revisa tu conexión a internet.":"Conectando…"}</p>`;return}
 if(!TL){a.innerHTML='<p class="mu">Cargando…</p>';return}
 if(!IN()){a.innerHTML=vGate();return}
-$("#me").textContent="👤 "+ME.name.split(" ")[0]+"";
+$("#me").textContent="👤 "+ME.name.split(" ")[0];
 document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.t==tab&&!sel));
 a.innerHTML=sel?rem(sel):({inv:vInv,add:vAdd,ven:vVen,mer:vMer,rem:vRems,team:vTeam})[tab]();if(tab=="inv"&&!sel)lst();if(tab=="rem"&&!sel)rl()}
 document.addEventListener("focusout",()=>setTimeout(()=>{if(pend&&!act())draw()},250));
 /* sesión (Supabase Auth) */
-function setMe(){if(!SES){ME=null;OWN=0;return}const e=SES.user.email,t=T.find(x=>x.id==e)||{};ME={id:e,name:t.name||e.split("@")[0],admin:!!t.admin};OWN=ME.admin}
+function setMe(){if(!SES){ME=null;OWN=0;return}const e=SES.user.email.toLowerCase(),t=T.find(x=>x.id==e)||{};ME={id:e,name:t.name||e.split("@")[0],admin:!!t.admin};OWN=ME.admin}
 function vGate(){return `<div class="card" style="margin-top:24px"><h2>Iniciar sesión</h2><label>Correo</label><input id="ge" type="email" inputmode="email" autocomplete="username"><label>Contraseña</label><input id="gp" type="password" autocomplete="current-password"><button class="btn" onclick="doLogin()">Entrar</button><p class="mu" style="text-align:center">Solo entran las personas registradas por el administrador.</p></div>`}
 async function doLogin(){const{error}=await sb.auth.signInWithPassword({email:$("#ge").value.trim().toLowerCase(),password:$("#gp").value});if(error)toast("Correo o contraseña incorrectos")}
 async function logout(){await sb.auth.signOut()}
-function vTeam(){return `<h2>Mi cuenta</h2><div class="row"><div><b>${esc(ME.name)}${ME.admin?" · admin":""}</b><small>${esc(ME.id)}</small></div></div><button class="btn sec" onclick="logout()">Cerrar sesión</button><p class="mu">Los usuarios los crea el administrador desde el panel de Supabase (Authentication, Users).</p>`}
+/* gestión de perfil y equipo */
+function vTeam(){
+const adm=OWN?`
+<div class="card">
+  <h3>Crear nuevo usuario</h3>
+  <label>Nombre completo *</label>
+  <input id="un" placeholder="Ej: Juan Pérez">
+  <label>Correo electrónico *</label>
+  <input id="ue" type="email" inputmode="email" placeholder="correo@ejemplo.com">
+  <label>Contraseña (mínimo 6 caracteres) *</label>
+  <input id="up" type="password" placeholder="••••••••">
+  <label class="chk"><input type="checkbox" id="ua"> Dar permisos de administrador</label>
+  <button class="btn" onclick="addUser()">Crear usuario</button>
+</div>
+<h3>Usuarios registrados (${T.length})</h3>
+`+T.map(u=>`<div class="row">
+  <div><b>${esc(u.name||u.id)}${u.admin?" · admin":""}</b><small>${esc(u.id)}</small></div>
+  ${u.id==ME.id?'<span class="mu" style="font-size:12px">Tú</span>':`<div>
+    <button class="x" style="margin:0 4px 0 0" onclick="togAdm('${esc(u.id)}',${!u.admin})">${u.admin?"Quitar admin":"Hacer admin"}</button>
+    <button class="x" style="margin:0" onclick="delUser('${esc(u.id)}')">Quitar</button>
+  </div>`}
+</div>`).join(""):"";
+return `<h2>Mi cuenta</h2>
+<div class="card">
+  <label>Tu nombre en remisiones e historial</label>
+  <input id="my_n" value="${esc(ME.name)}">
+  <small style="margin-top:6px">Correo: ${esc(ME.id)} · Rol: ${ME.admin?"Administrador":"Vendedor"}</small>
+  <button class="btn" onclick="saveMyName()">Guardar mi nombre</button>
+</div>
+${adm}
+<button class="btn sec" onclick="logout()">Cerrar sesión</button>`}
+async function saveMyName(){const n=$("#my_n").value.trim();if(!n)return toast("Escribe tu nombre");
+if(await W(()=>DB.doc("users/"+ME.id).set({name:n,admin:ME.admin}))){toast("Perfil actualizado")}}
+async function addUser(){
+const name=$("#un").value.trim(),email=$("#ue").value.trim().toLowerCase(),password=$("#up").value,admin=$("#ua").checked;
+if(!name||!email||password.length<6)return toast("Completa nombre, correo y clave de mínimo 6 caracteres");
+if(T.some(x=>x.id==email))return toast("Ese correo ya está en la lista");
+toast("Creando usuario…");
+try{
+  const tmp=supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:false,autoRefreshToken:false}});
+  const{data,error}=await tmp.auth.signUp({email,password,options:{data:{name}}});
+  if(error)throw error;
+  await DB.doc("users/"+email).set({name,admin});
+  $("#un").value="";$("#ue").value="";$("#up").value="";$("#ua").checked=false;
+  toast(data.session?"Usuario creado y listo para entrar":"Usuario creado (revisa si requiere confirmar correo)");
+}catch(e){toast("Error: "+((e&&e.message)||"no se pudo crear"))}}
+async function togAdm(id,admin){const u=T.find(x=>x.id==id);if(!u)return;
+if(await W(()=>DB.doc("users/"+id).set({name:u.name||id,admin}))){toast("Rol actualizado")}}
+async function delUser(id){if(AN!="u"+id){AN="u"+id;return toast("Toca Quitar otra vez para confirmar")}AN="";
+if(await W(()=>DB.doc("users/"+id).delete())){toast("Perfil eliminado de la lista")}}
 /* formulario de producto */
 const ff=(p,ns)=>F.filter(f=>!(ns&&f[0]=="stock")).map(f=>`<label>${f[1]}${f[0]=="name"||f[0]=="price"?" *":""}</label><input id="f_${f[0]}" ${f[2]?'inputmode="numeric"':""} value="${esc(p?p[f[0]]:"")}">`).join("");
 const rf=ns=>{const d={};F.forEach(f=>{if(ns&&f[0]=="stock")return;const v=$("#f_"+f[0]).value.trim();d[f[0]]=f[2]?num(v):v});return d};
@@ -105,7 +156,7 @@ function addC(){const p=P.find(x=>x.id==$("#vp").value),q=num($("#vq").value);if
 async function sell(){if(!cart.length)return toast("Agrega productos");for(const i of cart){const p=P.find(x=>x.id==i.id);if(!p||p.stock<i.q)return toast("No alcanza el stock de "+i.name)}
 const ts=Date.now(),total=cart.reduce((s,i)=>s+i.q*i.pr,0),items=cart.slice();let id,n;
 if(await W(async()=>{n=await DB.nextRem();const r=await DB.collection("rems").add({num:n,ts,client:CL.trim(),items,total,by:ME.name,void:false});id=r.id;
-await Promise.all(items.map(async i=>{const p=P.find(x=>x.id==i.id);await DB.adj(i.id,-i.q);await DB.collection("movs").add({t:"s",pid:i.id,name:i.name,q:i.q,ts,by:ME.name,ref:n})}))})){cart=[];CL="";sel=id;draw();toast("Remisión "+n+" guardada. Inventario actualizado")}}
+await Promise.all(items.map(async i=>{await DB.adj(i.id,-i.q);await DB.collection("movs").add({t:"s",pid:i.id,name:i.name,q:i.q,ts,by:ME.name,ref:n})}))})){cart=[];CL="";sel=id;draw();toast("Remisión "+n+" guardada. Inventario actualizado")}}
 /* carga masiva */
 const HD=["nombre","referencia","categoria","descripcion","medidas","material","color","proveedor","costo","precio","cantidad","minimo","ubicacion"],K2=["name","ref","cat","desc","med","mat","col","prov","cost","price","stock","min","loc"];
 const csv=a=>a.map(r=>r.map(v=>{v=String(v??"");return /[;"\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}).join(";")).join("\r\n");
@@ -138,7 +189,7 @@ function rem(id){const m=gm(id);if(!m)return'<p class="mu">Guardando…</p>';con
 function cp(id){const m=gm(id),t=`REMISIÓN No. ${m.num}\n${fd(m.ts)}\nCliente: ${m.client||"-"}\n\n`+m.items.map(i=>`${i.q} ${i.name} x ${mny(i.pr)} = ${mny(i.q*i.pr)}`).join("\n")+`\n\nTOTAL: ${mny(m.total)}`;
 (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast("Copiado")).catch(()=>toast("No se pudo copiar. Usa Descargar PDF"))}
 async function anu(id){const r=gm(id);if(!r||r.void)return;if(AN!=id){AN=id;return toast("Toca Anular otra vez para confirmar")}AN="";
-if(await W(async()=>{await Promise.all(r.items.map(async i=>{const p=P.find(x=>x.id==i.id);await DB.adj(i.id,i.q);await DB.collection("movs").add({t:"d",pid:i.id,name:i.name,q:i.q,ts:Date.now(),by:ME.name,ref:r.num})}));await DB.doc("rems/"+id).update({void:true})}))toast("Remisión anulada, stock devuelto")}
+if(await W(async()=>{await Promise.all(r.items.map(async i=>{await DB.adj(i.id,i.q);await DB.collection("movs").add({t:"d",pid:i.id,name:i.name,q:i.q,ts:Date.now(),by:ME.name,ref:r.num})}));await DB.doc("rems/"+id).update({void:true})}))toast("Remisión anulada, stock devuelto")}
 async function pdf(id){const m=gm(id),J=window.jspdf;if(!m)return;if(!J)return toast("No cargó el generador de PDF. Revisa tu internet");
 const dl={save:dlsave};
 const doc=new J.jsPDF({unit:"pt",format:"letter"}),d=new Date(m.ts),nb=m.items.reduce((s,i)=>s+i.q,0),hs=[11,37,69];
