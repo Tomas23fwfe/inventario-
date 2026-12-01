@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Inventario y Remisiones</title>
+<meta name="theme-color" content="#0b2545">
+<style>
+:root{--bg:#f2f5fb;--cd:#fff;--tx:#0e1b33;--mu:#5d6b85;--nv:#0b2545;--ac:#1d4f9f;--bt:#fff;--bd:#d9e1ef;--ok:#187a4f;--lo:#b8761a;--no:#b83227;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#08121f;--cd:#0f2038;--tx:#e9eefa;--mu:#9db0cf;--ac:#5b94ec;--bt:#06142a;--bd:#1e3350;--ok:#3ccf8e;--lo:#e8a94a;--no:#ef6b5c}}
+:root[data-theme=dark]{--bg:#08121f;--cd:#0f2038;--tx:#e9eefa;--mu:#9db0cf;--ac:#5b94ec;--bt:#06142a;--bd:#1e3350;--ok:#3ccf8e;--lo:#e8a94a;--no:#ef6b5c}
+html,body{margin:0;background:var(--bg);color:var(--tx);font-family:-apple-system,system-ui,"Segoe UI",Roboto,sans-serif;font-size:16px}
+*{box-sizing:border-box}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--nv);z-index:10}
+header{display:flex;justify-content:space-between;align-items:center;background:var(--nv);color:#fff;padding:14px 14px}
+header b{font-size:17px}header small{display:block;opacity:.75;font-size:12px}
+#me{background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:99px;padding:7px 12px;font-size:13px}
+main{max-width:660px;margin:0 auto;padding:14px 14px 96px}
+h2{font-size:18px;margin:4px 0 12px;color:var(--ac)}h3{font-size:15px;margin:12px 0 6px;color:var(--ac)}
+.card{background:var(--cd);border:1px solid var(--bd);border-radius:12px;padding:12px;margin-bottom:10px}
+label{display:block;font-size:13px;color:var(--mu);margin:9px 0 4px}
+input,select{width:100%;padding:11px;border:1px solid var(--bd);border-radius:9px;background:var(--bg);color:var(--tx);font-size:16px}
+.btn{display:block;width:100%;margin-top:12px;padding:13px;border:0;border-radius:10px;background:var(--nv);color:#fff;font-size:16px;font-weight:600}
+:root[data-theme=dark] .btn,:root:not([data-theme=light]) .btn{background:var(--ac);color:var(--bt)}
+@media(prefers-color-scheme:light){:root:not([data-theme=dark]) .btn{background:var(--nv);color:#fff}}
+.btn.sec{background:transparent!important;color:var(--ac)!important;border:1px solid var(--ac)}
+.row,.row0{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.row{background:var(--cd);border:1px solid var(--bd);border-radius:10px;padding:10px 12px;margin-bottom:8px}
+small{display:block;color:var(--mu);font-size:12px;margin-top:2px}
+.bd{display:inline-block;min-width:40px;text-align:center;padding:4px 10px;border-radius:99px;font-weight:700;font-size:14px;color:#fff}
+.bd.ok{background:var(--ok)}.bd.lo{background:var(--lo)}.bd.no{background:var(--no)}
+.x{background:none;border:1px solid var(--bd);color:var(--tx);border-radius:8px;padding:7px 11px;margin:8px 6px 0 0;font-size:13px}
+.det{border-top:1px solid var(--bd);margin-top:10px;padding-top:6px;font-size:14px}.det p{margin:4px 0}.det span{display:inline-block;width:42%;color:var(--mu)}
+.sum{display:flex;gap:8px}.sum div{flex:1;background:var(--nv);color:#fff;border-radius:10px;padding:10px;text-align:center;font-size:12px}.sum b{display:block;font-size:20px}
+.seg{display:flex;gap:6px;margin-bottom:10px}.seg button{flex:1;padding:10px;border-radius:9px;border:1px solid var(--ac);background:none;color:var(--ac);font-weight:600}.seg button.on{background:var(--ac);color:var(--bt)}
+.tot{display:flex;justify-content:space-between;font-size:18px;padding:10px 4px}
+.mu{color:var(--mu);font-size:14px}.sc{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:13px}
+th{background:var(--nv);color:#fff;text-align:left;padding:6px}td{padding:6px;border-bottom:1px solid var(--bd)}tr.t td{font-weight:700;border-top:2px solid var(--nv)}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--nv);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav button{flex:1;background:none;border:0;padding:8px 0;font-size:10.5px;color:rgba(255,255,255,.65)}nav button b{display:block;font-size:19px}nav button.on{color:#fff;font-weight:700;box-shadow:inset 0 3px 0 #fff}
+body.gate nav,body.gate #me{display:none}
+#toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:var(--nv);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90%;text-align:center;z-index:20}#toast.on{opacity:1}
+@media print{nav,header,.acts,body::before{display:none!important}}
+</style></head><body>
+<header><div><b>📦 Inventario y Remisiones</b><small id="sb">Gestión de mercancía</small></div><button id="me" onclick="go('team')"></button></header>
+<main id="app"></main>
+<nav>
+<button data-t="inv" onclick="go('inv')"><b>📦</b>Inventario</button>
+<button data-t="add" onclick="go('add')"><b>➕</b>Agregar</button>
+<button data-t="ven" onclick="go('ven')"><b>🧾</b>Vender</button>
+<button data-t="mer" onclick="go('mer')"><b>🚚</b>Mercancía</button>
+<button data-t="rem" onclick="go('rem')"><b>📄</b>Remisiones</button>
+</nav>
+<div id="toast"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+/* CONFIGURACIÓN: pega aquí los datos de tu proyecto de Supabase (Settings > API) */
+const SB_URL="https://TU-PROYECTO.supabase.co",SB_KEY="TU-CLAVE-ANON-PUBLICA";
+const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])),
+mny=n=>"$ "+Math.round(n||0).toString().replace(/\B(?=(\d{3})+(?!\d))/g,"."),num=s=>parseInt(String(s).replace(/\D/g,""))||0,
+fd=t=>{const d=new Date(t);return d.toLocaleDateString("es-CO")+" "+d.toLocaleTimeString("es-CO",{hour:"2-digit",minute:"2-digit"})};
+let SES=null,started=0,QR="",BK=null,IO=0,SS=null,DB,ME,OWN=0,INIT=0,P=[],M=[],R=[],T=[],TL=0,tab="inv",Q="",sel=null,cart=[],CL="",AN="",EXP="",EDT="",AM="new",pend=0,tm;
+const F=[["name","Nombre del producto"],["ref","Referencia o código"],["cat","Categoría"],["desc","Descripción"],["med","Medidas (alto x ancho x fondo)"],["mat","Material"],["col","Color"],["prov","Proveedor"],["cost","Costo de compra","n"],["price","Precio de venta","n"],["stock","Cantidad que entra","n"],["min","Avisar cuando queden","n"],["loc","Ubicación en bodega"]];
+const IN=()=>!!ME,act=()=>{const e=document.activeElement;return e&&/INPUT|SELECT|TEXTAREA/.test(e.tagName)&&$("#app").contains(e)};
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(tm);tm=setTimeout(()=>e.classList.remove("on"),2800)}
+async function W(f){try{await f();return 1}catch(e){toast("No se pudo guardar: "+((e&&e.message)||"error"));return 0}}
+function go(t){tab=t;sel=null;draw()}
+function draw(){if(act()){pend=1;return}pend=0;document.body.classList.toggle("gate",!IN());const a=$("#app");
+if(!DB){a.innerHTML=`<p class="mu">${INIT?"No se pudo conectar. Abre la página con tu cuenta de Claude desde el enlace.":"Conectando…"}</p>`;return}
+if(!TL){a.innerHTML='<p class="mu">Cargando…</p>';return}
+if(!IN()){a.innerHTML=vGate();return}
+$("#me").textContent="👤 "+ME.name.split(" ")[0]+"";
+document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.t==tab&&!sel));
+a.innerHTML=sel?rem(sel):({inv:vInv,add:vAdd,ven:vVen,mer:vMer,rem:vRems,team:vTeam})[tab]();if(tab=="inv"&&!sel)lst();if(tab=="rem"&&!sel)rl()}
+document.addEventListener("focusout",()=>setTimeout(()=>{if(pend&&!act())draw()},250));
+/* sesión (Supabase Auth) */
+function setMe(){if(!SES){ME=null;OWN=0;return}const e=SES.user.email,t=T.find(x=>x.id==e)||{};ME={id:e,name:t.name||e.split("@")[0],admin:!!t.admin};OWN=ME.admin}
+function vGate(){return `<div class="card" style="margin-top:24px"><h2>Iniciar sesión</h2><label>Correo</label><input id="ge" type="email" inputmode="email" autocomplete="username"><label>Contraseña</label><input id="gp" type="password" autocomplete="current-password"><button class="btn" onclick="doLogin()">Entrar</button><p class="mu" style="text-align:center">Solo entran las personas registradas por el administrador.</p></div>`}
+async function doLogin(){const{error}=await sb.auth.signInWithPassword({email:$("#ge").value.trim().toLowerCase(),password:$("#gp").value});if(error)toast("Correo o contraseña incorrectos")}
+async function logout(){await sb.auth.signOut()}
+function vTeam(){return `<h2>Mi cuenta</h2><div class="row"><div><b>${esc(ME.name)}${ME.admin?" · admin":""}</b><small>${esc(ME.id)}</small></div></div><button class="btn sec" onclick="logout()">Cerrar sesión</button><p class="mu">Los usuarios los crea el administrador desde el panel de Supabase (Authentication, Users).</p>`}
+/* formulario de producto */
+const ff=(p,ns)=>F.filter(f=>!(ns&&f[0]=="stock")).map(f=>`<label>${f[1]}${f[0]=="name"||f[0]=="price"?" *":""}</label><input id="f_${f[0]}" ${f[2]?'inputmode="numeric"':""} value="${esc(p?p[f[0]]:"")}">`).join("");
+const rf=ns=>{const d={};F.forEach(f=>{if(ns&&f[0]=="stock")return;const v=$("#f_"+f[0]).value.trim();d[f[0]]=f[2]?num(v):v});return d};
+const nzs=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const popt=v=>{const qs=nzs(v).split(/\s+/).filter(Boolean);return P.filter(p=>{const h=nzs(p.name+" "+(p.ref||""));return qs.every(w=>h.includes(w))}).slice(0,50).map(p=>`<option value="${p.id}">${esc(p.name)}${p.ref?" · "+esc(p.ref):""} (${p.stock})</option>`).join("")};
+const opts=()=>popt(""),pf=(v,id)=>{$("#"+id).innerHTML=popt(v)};
+/* inventario completo */
+function vInv(){const u=P.reduce((s,p)=>s+p.stock,0),lo=P.filter(p=>p.stock<=p.min).length;return `<h2>Inventario completo</h2><div class="sum"><div><b>${P.length}</b>productos</div><div><b>${u}</b>unidades</div><div><b>${lo}</b>por agotarse</div></div><div style="display:flex;gap:8px;margin:10px 0"><input type="search" enterkeyhint="search" placeholder="Buscar nombre, referencia, categoría…" value="${esc(Q)}" oninput="Q=this.value;lst()" onkeydown="if(event.key=='Enter')this.blur()" style="flex:1"><button class="btn" style="width:auto;margin:0;padding:0 16px" onclick="lst()">🔍 Buscar</button></div><button class="btn sec" style="margin:0 0 10px" onclick="expI()">⬇ Exportar inventario a Excel (CSV)</button><div id="lst"></div>`}
+function lst(){const qs=nzs(Q).split(/\s+/).filter(Boolean),L=P.filter(p=>{const h=nzs([p.name,p.ref,p.cat,p.desc,p.col,p.mat,p.prov,p.loc].join(" "));return qs.every(w=>h.includes(w))});$("#lst").innerHTML=L.slice(0,100).map(card).join("")+(L.length>100?`<p class="mu">Mostrando 100 de ${L.length}. Usa el buscador para ver el resto.</p>`:"")||'<p class="mu">No hay productos. Agrégalos en la pestaña Agregar.</p>'}
+function card(p){if(EDT==p.id)return `<div class="card"><h3>Editar producto</h3>${ff(p,1)}<button class="btn" onclick="saveE('${p.id}')">Guardar cambios</button><button class="btn sec" onclick="EDT='';lst()">Cancelar</button></div>`;
+const o=EXP==p.id,b=p.stock<=0?"no":p.stock<=p.min?"lo":"ok";
+return `<div class="card"><div class="row0" onclick="tg('${p.id}')"><div><b>${esc(p.name)}</b><small>${esc(p.ref||"Sin referencia")} · ${esc(p.cat||"Sin categoría")} · ${mny(p.price)}</small></div><span class="bd ${b}">${p.stock}</span></div>`+(o?`<div class="det">${[["Descripción",p.desc],["Medidas",p.med],["Material",p.mat],["Color",p.col],["Proveedor",p.prov],["Costo",p.cost?mny(p.cost):""],["Ubicación",p.loc],["Avisar al llegar a",p.min]].map(x=>x[1]?`<p><span>${x[0]}</span>${esc(x[1])}</p>`:"").join("")}<button class="x" onclick="EDT='${p.id}';lst()">Editar</button><button class="x" onclick="delP('${p.id}')">Eliminar</button></div>`:"")+"</div>"}
+function tg(id){EXP=EXP==id?"":id;lst()}
+async function saveE(id){const d=rf(1);if(!d.name||!d.price)return toast("Pon nombre y precio de venta");if(await W(()=>DB.doc("prods/"+id).update(d))){EDT="";toast("Producto actualizado")}}
+async function delP(id){if(AN!="p"+id){AN="p"+id;return toast("Toca Eliminar otra vez para confirmar")}AN="";await W(()=>DB.doc("prods/"+id).delete())}
+/* agregar inventario */
+function vAdd(){return `<h2>Agregar inventario</h2><div class="seg"><button class="${AM=="new"?"on":""}" onclick="AM='new';draw()">Producto nuevo</button><button class="${AM=="ex"?"on":""}" onclick="AM='ex';draw()">Sumar a existente</button><button class="${AM=="bk"?"on":""}" onclick="AM='bk';draw()">Carga masiva</button></div>`+(AM=="bk"?vBulk():AM=="new"?`<div class="card">${ff()}<button class="btn" onclick="addNew()">Guardar producto</button></div>`:`<div class="card"><label>Producto</label><input placeholder="Buscar producto…" oninput="pf(this.value,'ap')" style="margin-bottom:6px"><select id="ap">${opts()}</select><label>Cantidad que llegó *</label><input id="aq" inputmode="numeric"><label>Nuevo precio de venta (vacío = no cambiar)</label><input id="apr" inputmode="numeric"><label>Nota, factura o proveedor</label><input id="an"><button class="btn" onclick="addEx()">Sumar al inventario</button></div>`)}
+async function addNew(){const d=rf();if(!d.name||!d.price)return toast("Pon nombre y precio de venta");d.min=d.min||10;d.ts=Date.now();d.by=ME.name;
+if(await W(async()=>{const r=await DB.collection("prods").add(d);if(d.stock)await DB.collection("movs").add({t:"e",pid:r.id,name:d.name,q:d.stock,ts:d.ts,by:ME.name,note:"Producto nuevo"})})){toast("Producto guardado");tab="inv";Q="";draw()}}
+async function addEx(){const p=P.find(x=>x.id==$("#ap").value),q=num($("#aq").value),pr=num($("#apr").value),nt=$("#an").value.trim();if(!p||!q)return toast("Elige producto y cantidad");const u=pr?{price:pr}:null;
+if(await W(async()=>{await DB.adj(p.id,q);if(u)await DB.doc("prods/"+p.id).update(u);await DB.collection("movs").add({t:"e",pid:p.id,name:p.name,q,ts:Date.now(),by:ME.name,note:nt})})){toast("+"+q+" "+p.name);draw()}}
+/* vender */
+function vVen(){const t=cart.reduce((s,i)=>s+i.q*i.pr,0);return `<h2>Nueva remisión</h2><p class="mu">Sirve como guía para hacer la factura a mano.</p><div class="card"><label>Cliente</label><input value="${esc(CL)}" oninput="CL=this.value" placeholder="Nombre del cliente"><label>Producto</label><input placeholder="Buscar producto…" oninput="pf(this.value,'vp')" style="margin-bottom:6px"><select id="vp">${opts()}</select><label>Cantidad</label><input id="vq" inputmode="numeric"><button class="btn sec" onclick="addC()">Agregar a la remisión</button></div>`+cart.map((i,k)=>`<div class="row"><div><b>${esc(i.name)}</b><small>${i.q} × ${mny(i.pr)}</small></div><div>${mny(i.q*i.pr)}<button class="x" onclick="cart.splice(${k},1);draw()">✕</button></div></div>`).join("")+`<div class="tot"><span>Total</span><b>${mny(t)}</b></div><button class="btn" onclick="sell()">Guardar y descontar del inventario</button>`}
+function addC(){const p=P.find(x=>x.id==$("#vp").value),q=num($("#vq").value);if(!p||!q)return toast("Elige producto y cantidad");const u=cart.filter(i=>i.id==p.id).reduce((s,i)=>s+i.q,0);if(u+q>p.stock)return toast("Solo hay "+p.stock+" de "+p.name);const e=cart.find(i=>i.id==p.id);e?e.q+=q:cart.push({id:p.id,name:p.name,q,pr:p.price});draw()}
+async function sell(){if(!cart.length)return toast("Agrega productos");for(const i of cart){const p=P.find(x=>x.id==i.id);if(!p||p.stock<i.q)return toast("No alcanza el stock de "+i.name)}
+const ts=Date.now(),total=cart.reduce((s,i)=>s+i.q*i.pr,0),items=cart.slice();let id,n;
+if(await W(async()=>{n=await DB.nextRem();const r=await DB.collection("rems").add({num:n,ts,client:CL.trim(),items,total,by:ME.name,void:false});id=r.id;
+await Promise.all(items.map(async i=>{const p=P.find(x=>x.id==i.id);await DB.adj(i.id,-i.q);await DB.collection("movs").add({t:"s",pid:i.id,name:i.name,q:i.q,ts,by:ME.name,ref:n})}))})){cart=[];CL="";sel=id;draw();toast("Remisión "+n+" guardada. Inventario actualizado")}}
+/* carga masiva */
+const HD=["nombre","referencia","categoria","descripcion","medidas","material","color","proveedor","costo","precio","cantidad","minimo","ubicacion"],K2=["name","ref","cat","desc","med","mat","col","prov","cost","price","stock","min","loc"];
+const csv=a=>a.map(r=>r.map(v=>{v=String(v??"");return /[;"\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}).join(";")).join("\r\n");
+async function dlf(n,t){const dl={save:dlsave};try{await dl.save({filename:n,data:"\ufeff"+t})}catch(e){if(!e||e.code!="declined")toast("No se pudo descargar")}}
+const tpl=()=>dlf("plantilla_inventario.csv",csv([HD,["Biblioteca #19","BIB-19","Muebles","","","","","","300000","450000","10","5","Bodega 1"]])),expI=()=>dlf("inventario.csv",csv([HD,...P.map(p=>K2.map(k=>p[k]??""))]));
+function parseT(t){const l=t.split("\n")[0],sep=l.includes("\t")?"\t":l.split(";").length>l.split(",").length?";":",",rows=[];let r=[],c="",q=0;
+for(let i=0;i<t.length;i++){const ch=t[i];if(q){if(ch=='"'){if(t[i+1]=='"'){c+='"';i++}else q=0}else c+=ch}else if(ch=='"')q=1;else if(ch==sep){r.push(c);c=""}else if(ch=="\n"||ch=="\r"){if(ch=="\r"&&t[i+1]=="\n")i++;r.push(c);c="";rows.push(r);r=[]}else c+=ch}
+if(c||r.length){r.push(c);rows.push(r)}return rows.filter(x=>x.some(v=>v.trim()))}
+function bkFile(i){const f=i.files[0];if(f)f.arrayBuffer().then(b=>{let t;try{t=new TextDecoder("utf-8",{fatal:true}).decode(b)}catch(e){t=new TextDecoder("windows-1252").decode(b)}bkPrep(t)})}
+function bkPrep(t){const rows=parseT(t||"");if(!rows.length)return toast("No encontré filas");const hd=rows[0].map(nzs);let ix=HD.map(h=>hd.indexOf(h)),data=rows.slice(1);if(ix[0]<0){ix=HD.map((h,i)=>i);data=rows}
+const L=[],bad=[],seen={};
+data.forEach((r,n)=>{const d={};K2.forEach((k,i)=>{const v=ix[i]>=0?(r[ix[i]]||"").trim():"";d[k]=["cost","price","stock","min"].includes(k)?num(v):v});
+const p=P.find(x=>d.ref&&nzs(x.ref)==nzs(d.ref))||P.find(x=>nzs(x.name)==nzs(d.name)),key=nzs(d.ref||d.name);
+if(!d.name||(!p&&!d.price))return bad.push(n+2);if(seen[key]){seen[key].d.stock+=d.stock;return}seen[key]={d,p};L.push(seen[key])});BK={L,bad};draw()}
+function vBulk(){if(BK){const n=BK.L.filter(e=>!e.p).length;return `<div class="card"><h3>Revisión antes de importar</h3><p>${n} productos nuevos<br>${BK.L.length-n} ya existen (se suma la cantidad)<br>${BK.bad.length} filas con error (se omiten)</p>${BK.bad.slice(0,5).map(b=>`<p class="mu">Fila ${b}: falta el nombre o el precio</p>`).join("")}<button class="btn" onclick="bkGo()" ${BK.L.length?"":"disabled"}>Importar ${BK.L.length} productos</button><button class="btn sec" onclick="BK=null;draw()">Cancelar</button></div>`}
+return `<div class="card"><h3>Cargar muchos productos a la vez</h3><p class="mu">Arma tu lista en Excel con las columnas de la plantilla y guárdala como CSV, o copia las filas desde Excel y pégalas abajo. Si el producto ya existe (misma referencia o nombre), se suma la cantidad.</p><button class="btn sec" onclick="tpl()">⬇ Descargar plantilla</button><label>Archivo CSV</label><input type="file" accept=".csv,.tsv,.txt" onchange="bkFile(this)"><label>O pega aquí las filas desde Excel</label><textarea id="bkt" rows="5" style="width:100%;padding:10px;border:1px solid var(--bd);border-radius:9px;background:var(--bg);color:var(--tx)"></textarea><button class="btn" onclick="bkPrep($('#bkt').value)">Revisar</button></div>`}
+async function bkGo(){const L=BK.L;let ok=0;toast("Importando…");
+for(let i=0;i<L.length;i+=15){const ch=L.slice(i,i+15);
+const r=await W(()=>Promise.all(ch.map(async e=>{const d=e.d,ts=Date.now(),nt={t:"e",q:d.stock,ts,by:ME.name,note:"Carga masiva"};
+if(e.p){const u={};["price","cost"].forEach(k=>{if(d[k])u[k]=d[k]});["cat","desc","med","mat","col","prov","loc"].forEach(k=>{if(d[k])u[k]=d[k]});if(d.stock)await DB.adj(e.p.id,d.stock);await DB.doc("prods/"+e.p.id).update(u);if(d.stock)await DB.collection("movs").add({...nt,pid:e.p.id,name:e.p.name})}
+else{const x=await DB.collection("prods").add({...d,min:d.min||10,ts,by:ME.name});if(d.stock)await DB.collection("movs").add({...nt,pid:x.id,name:d.name})}})));
+if(!r)break;ok+=ch.length}
+BK=null;toast("Importados "+ok+" de "+L.length);draw()}
+/* historiales */
+function vMer(){return `<h2>Historial de mercancía</h2>`+(M.slice().sort((a,b)=>b.ts-a.ts).map(m=>{const s=m.t=="s";return `<div class="row"><div><b>${s?"Salida":m.t=="d"?"Devolución":"Entrada"}: ${esc(m.name)}</b><small>${fd(m.ts)} · ${esc(m.by)}${m.ref?" · Remisión "+m.ref:""}${m.note?" · "+esc(m.note):""}</small></div><span class="bd ${s?"no":"ok"}">${s?"-":"+"}${m.q}</span></div>`}).join("")||'<p class="mu">Aún no hay movimientos</p>')}
+function vRems(){return `<h2>Historial de remisiones</h2><input type="search" placeholder="Buscar por número o cliente…" value="${esc(QR)}" oninput="QR=this.value;rl()" style="margin-bottom:10px"><div id="rls"></div>`}
+function rl(){const qs=nzs(QR).split(/\s+/).filter(Boolean),L=R.filter(r=>{const h=nzs(r.num+" "+(r.client||""));return qs.every(w=>h.includes(w))});$("#rls").innerHTML=L.slice(0,100).map(r=>`<div class="row"><div><b>Remisión ${r.num}${r.void?" (anulada)":""}</b><small>${fd(r.ts)} · ${esc(r.client||"Sin cliente")} · ${mny(r.total)}</small></div><button class="x" style="margin:0" onclick="sel='${r.id}';draw()">Ver</button></div>`).join("")||'<p class="mu">No hay remisiones</p>'}
+const gm=id=>R.find(r=>r.id==id);
+function rem(id){const m=gm(id);if(!m)return'<p class="mu">Guardando…</p>';const nb=m.items.reduce((s,i)=>s+i.q,0);return `<div class="card"><h2>Remisión No. ${m.num}${m.void?' <span class="bd no">ANULADA</span>':""}</h2><p class="mu">${fd(m.ts)}<br>Cliente: ${esc(m.client||"-")}<br>Atendió: ${esc(m.by||"-")}</p><div class="sc"><table><tr><th>Referencia</th><th>Cant.</th><th>V. unit.</th><th>V. total</th></tr>${m.items.map(i=>`<tr><td>${esc(i.name)}</td><td>${i.q}</td><td>${mny(i.pr)}</td><td>${mny(i.q*i.pr)}</td></tr>`).join("")}<tr class="t"><td colspan="3">TOTAL</td><td>${mny(m.total)}</td></tr></table></div><h3>Cajas por producto</h3><div class="sc"><table><tr><th>Referencia</th><th>Cajas</th></tr>${m.items.map(i=>`<tr><td>${esc(i.name)}</td><td>${i.q}</td></tr>`).join("")}<tr class="t"><td>TOTAL DE CAJAS</td><td>${nb}</td></tr></table></div><p class="mu">Documento de referencia para elaborar la factura a mano. No es una factura.</p></div><div class="acts"><button class="btn" onclick="pdf('${m.id}')">Descargar PDF</button><button class="btn sec" onclick="cp('${m.id}')">Copiar para WhatsApp</button><button class="btn sec" onclick="window.print()">Imprimir</button>${m.void?"":`<button class="btn sec" onclick="anu('${m.id}')">Anular remisión</button>`}<button class="btn sec" onclick="sel=null;draw()">Volver</button></div>`}
+function cp(id){const m=gm(id),t=`REMISIÓN No. ${m.num}\n${fd(m.ts)}\nCliente: ${m.client||"-"}\n\n`+m.items.map(i=>`${i.q} ${i.name} x ${mny(i.pr)} = ${mny(i.q*i.pr)}`).join("\n")+`\n\nTOTAL: ${mny(m.total)}`;
+(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast("Copiado")).catch(()=>toast("No se pudo copiar. Usa Descargar PDF"))}
+async function anu(id){const r=gm(id);if(!r||r.void)return;if(AN!=id){AN=id;return toast("Toca Anular otra vez para confirmar")}AN="";
+if(await W(async()=>{await Promise.all(r.items.map(async i=>{const p=P.find(x=>x.id==i.id);await DB.adj(i.id,i.q);await DB.collection("movs").add({t:"d",pid:i.id,name:i.name,q:i.q,ts:Date.now(),by:ME.name,ref:r.num})}));await DB.doc("rems/"+id).update({void:true})}))toast("Remisión anulada, stock devuelto")}
+async function pdf(id){const m=gm(id),J=window.jspdf;if(!m)return;if(!J)return toast("No cargó el generador de PDF. Revisa tu internet");
+const dl={save:dlsave};
+const doc=new J.jsPDF({unit:"pt",format:"letter"}),d=new Date(m.ts),nb=m.items.reduce((s,i)=>s+i.q,0),hs=[11,37,69];
+doc.setFontSize(18);doc.setTextColor(...hs);doc.text("Remisión No. "+m.num+(m.void?" (ANULADA)":""),40,50);
+doc.setFontSize(10);doc.setTextColor(40);doc.text("Fecha: "+d.toLocaleDateString("es-CO")+"     Hora: "+d.toLocaleTimeString("es-CO",{hour:"2-digit",minute:"2-digit"}),40,72);doc.text("Cliente: "+(m.client||"-"),40,88);
+doc.autoTable({startY:104,head:[["#","Referencia","Cantidad","Valor unitario","Valor total"]],body:m.items.map((i,k)=>[k+1,i.name,i.q,mny(i.pr),mny(i.q*i.pr)]),foot:[["","","","TOTAL",mny(m.total)]],headStyles:{fillColor:hs},footStyles:{fillColor:[238,242,248],textColor:hs},columnStyles:{2:{halign:"center"},3:{halign:"right"},4:{halign:"right"}},styles:{fontSize:10}});
+let y=doc.lastAutoTable.finalY+26;doc.setFontSize(12);doc.setTextColor(...hs);doc.text("Cajas por producto",40,y);
+doc.autoTable({startY:y+8,head:[["#","Referencia","Cajas"]],body:m.items.map((i,k)=>[k+1,i.name,i.q]),foot:[["","TOTAL DE CAJAS",nb]],headStyles:{fillColor:hs},footStyles:{fillColor:[238,242,248],textColor:hs},columnStyles:{2:{halign:"center"}},styles:{fontSize:10},tableWidth:300,margin:{left:40}});
+doc.setFontSize(9);doc.setTextColor(110);doc.text("Documento de referencia para elaborar la factura a mano. No es una factura.",40,doc.lastAutoTable.finalY+26);
+try{await dl.save({filename:"remision-"+m.num+".pdf",data:doc.output("blob")});toast("PDF listo")}catch(e){if(!e||e.code!="declined")toast("No se pudo guardar el PDF. Usa Imprimir")}}
+/* conexión (Supabase) */
+const sb=supabase.createClient(SB_URL,SB_KEY);
+const rid=()=>[...crypto.getRandomValues(new Uint8Array(10))].map(x=>x.toString(16).padStart(2,"0")).join("");
+const chk=r=>{if(r.error)throw r.error;return r};
+function mkDB(){return{
+collection:c=>({onSnapshot(cb,er){const rows=new Map(),emit=()=>cb({docs:[...rows.values()].map(r=>({id:r.id,data:()=>r.data}))});
+sb.channel("rt-"+c).on("postgres_changes",{event:"*",schema:"public",table:"docs",filter:"coll=eq."+c},p=>{if(p.eventType=="DELETE")rows.delete(p.old.id);else rows.set(p.new.id,p.new);emit()}).subscribe();
+sb.from("docs").select("id,data").eq("coll",c).then(r=>{if(r.error)return er&&er(r.error);r.data.forEach(x=>rows.set(x.id,x));emit()})},
+add:async d=>{const id=rid();chk(await sb.from("docs").insert({coll:c,id,data:d}));return{id}}}),
+doc:p=>{const[c,id]=p.split("/");return{
+set:async d=>chk(await sb.from("docs").upsert({coll:c,id,data:d})),
+update:async d=>chk(await sb.rpc("merge_doc",{c,i:id,d})),
+delete:async()=>chk(await sb.from("docs").delete().eq("coll",c).eq("id",id))}},
+adj:async(id,delta)=>chk(await sb.rpc("adjust_stock",{pid:id,delta})),
+nextRem:async()=>chk(await sb.rpc("next_rem")).data}}
+async function dlsave({filename,data}){const b=data instanceof Blob?data:new Blob([data]),u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000)}
+const snap=(c,fn)=>DB.collection(c).onSnapshot(s=>{fn(s.docs.map(d=>({id:d.id,...d.data()})));draw()},()=>toast("Error de conexión"));
+function startSubs(){if(started)return;started=1;snap("users",x=>{T=x;setMe()});
+snap("prods",x=>{P=x.map(p=>({...p,stock:p.stock||0,min:p.min||0,price:p.price||0})).sort((a,b)=>(a.name||"").localeCompare(b.name||""))});snap("movs",x=>{M=x});snap("rems",x=>{R=x.sort((a,b)=>b.ts-a.ts)})}
+(async()=>{DB=mkDB();INIT=1;TL=1;
+try{const{data}=await sb.auth.getSession();SES=data.session}catch(e){}
+if(SES)startSubs();setMe();draw();
+sb.auth.onAuthStateChange((ev,s)=>{SES=s;if(s)startSubs();setMe();draw()})})();
+</script></body></html>
