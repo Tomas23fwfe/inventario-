@@ -173,6 +173,3 @@ try{const{data}=await sb.auth.getSession();SES=data.session}catch(e){}
 if(SES)startSubs();setMe();draw();
 sb.auth.onAuthStateChange((ev,s)=>{SES=s;if(s)startSubs();setMe();draw()})})();
 </script></body></html>
-```[cite: 2, 17]
-
-Solo recuerda tener creado el usuario `martinezmuriel2523@gmail.com` en **Authentication > Users** de Supabase con su contraseña y **Auto Confirm User** marcado antes de intentar entrar[cite: 2, 8, 17].
