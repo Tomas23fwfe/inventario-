@@ -1,3 +1,8 @@
+Sí, ese formato (`sb_publishable_...`) es la clave pública (`publishable` / `anon`) de Supabase.
+
+Aquí tienes el `index.html` completo ya listo con tu URL (`[https://chpaoytweaydvwpgknhr.supabase.co](https://chpaoytweaydvwpgknhr.supabase.co)`) y esa clave (`sb_publishable_SmGcUjvpo0Y-XgmAN-WM0w_o3ZCb3jT`) pegadas, para que solo tengas que copiar, pegar en `index.html` dentro de tu repositorio `Tomas23fwfe/inventario-` en GitHub y darle **Commit changes**:
+
+```html
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -54,8 +59,7 @@ body.gate nav,body.gate #me{display:none}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
-/* CONFIGURACIÓN: pega aquí los datos de tu proyecto de Supabase (Settings > API) */
-const SB_URL="https://TU-PROYECTO.supabase.co",SB_KEY="TU-CLAVE-ANON-PUBLICA";
+const SB_URL="https://chpaoytweaydvwpgknhr.supabase.co",SB_KEY="sb_publishable_SmGcUjvpo0Y-XgmAN-WM0w_o3ZCb3jT";
 const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])),
 mny=n=>"$ "+Math.round(n||0).toString().replace(/\B(?=(\d{3})+(?!\d))/g,"."),num=s=>parseInt(String(s).replace(/\D/g,""))||0,
 fd=t=>{const d=new Date(t);return d.toLocaleDateString("es-CO")+" "+d.toLocaleTimeString("es-CO",{hour:"2-digit",minute:"2-digit"})};
@@ -174,3 +178,8 @@ try{const{data}=await sb.auth.getSession();SES=data.session}catch(e){}
 if(SES)startSubs();setMe();draw();
 sb.auth.onAuthStateChange((ev,s)=>{SES=s;if(s)startSubs();setMe();draw()})})();
 </script></body></html>
+```[cite: 2, 17]
+
+Solo recuerda tener creado el usuario `martinezmuriel2523@gmail.com` en **Authentication > Users** de Supabase con su contraseña y **Auto Confirm User** marcado antes de intentar entrar[cite: 2, 8, 17].
+
+```
